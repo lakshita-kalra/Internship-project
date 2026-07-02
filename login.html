@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire – Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="auth-layout">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:40px">
+        <div style="width:38px;height:38px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff">✦</div>
+        <div>
+          <div style="color:#fff;font-weight:700;font-size:17px">SmartHire</div>
+          <div style="color:#818cf8;font-size:10.5px;font-weight:500;margin-top:-1px">AI Recruitment Platform</div>
+        </div>
+      </div>
+      <div class="auth-badge">⭐ AI-Powered Hiring</div>
+      <div class="auth-headline">Hire Smarter,<br><span>Not Harder.</span></div>
+      <div class="auth-desc">AI-powered recruitment that helps your team find, evaluate, and hire the best talent — all in one beautiful platform.</div>
+      <div class="auth-stats">
+        <div class="auth-stat"><div class="auth-stat-icon">👥</div><div class="auth-stat-val">2.4K+</div><div class="auth-stat-lbl">Candidates</div></div>
+        <div class="auth-stat"><div class="auth-stat-icon">📈</div><div class="auth-stat-val">89%</div><div class="auth-stat-lbl">Hire Rate</div></div>
+        <div class="auth-stat"><div class="auth-stat-icon">⭐</div><div class="auth-stat-val">4.9/5</div><div class="auth-stat-lbl">Rating</div></div>
+      </div>
+    </div>
+    <div class="auth-copy">© 2026 SmartHire · Phase 1 Build</div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-form-wrap">
+      <div class="auth-logo-mobile">
+        <div style="width:36px;height:36px;background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff">✦</div>
+        <span style="font-size:17px;font-weight:700;color:#0f172a">SmartHire</span>
+      </div>
+
+      <div class="auth-form-title">Welcome back</div>
+      <div class="auth-form-sub">Sign in to your recruiter account</div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <div class="input-wrap">
+            <span class="material-icons input-icon" style="font-size:18px">email</span>
+            <input class="form-input" type="email" id="login-email" placeholder="you@company.com">
+          </div>
+          <div class="form-error" id="login-email-err"></div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label-row">
+            <label class="form-label" style="margin-bottom:0">Password</label>
+            <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+          </div>
+          <div class="input-wrap">
+            <span class="material-icons input-icon" style="font-size:18px">lock</span>
+            <input class="form-input" type="password" id="login-password" placeholder="••••••••">
+            <span class="material-icons input-toggle" onclick="togglePassword('login-password',this)">visibility</span>
+          </div>
+          <div class="form-error" id="login-pass-err"></div>
+        </div>
+
+        <button class="btn btn-primary btn-full" type="submit" id="login-btn">
+          <span class="spinner"></span>
+          <span class="btn-label">Sign In</span>
+        </button>
+      </form>
+
+      <div class="auth-footer">
+        Don't have an account? <a href="signup.html">Create one</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

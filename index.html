@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartHire – Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+<div class="app-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-icon">✦</div>
+      <div>
+        <div class="sidebar-logo-text">SmartHire</div>
+        <div class="sidebar-logo-sub">AI Recruitment</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main Menu</div>
+      <a class="nav-item active" data-page="dashboard" onclick="showPage('dashboard')">
+        <span class="nav-icon material-icons">dashboard</span> Dashboard
+      </a>
+      <a class="nav-item" data-page="candidates" onclick="showPage('candidates')">
+        <span class="nav-icon material-icons">people</span> Candidates
+        <span class="nav-badge">12</span>
+      </a>
+      <a class="nav-item" data-page="jobs" onclick="showPage('jobs')">
+        <span class="nav-icon material-icons">work</span> Jobs
+      </a>
+      <a class="nav-item" data-page="interviews" onclick="showPage('interviews')">
+        <span class="nav-icon material-icons">event</span> Interviews
+      </a>
+      <a class="nav-item" data-page="analytics" onclick="showPage('analytics')">
+        <span class="nav-icon material-icons">bar_chart</span> Analytics
+      </a>
+      <a class="nav-item" data-page="profile" onclick="showPage('profile')">
+        <span class="nav-icon material-icons">person</span> Profile
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">RM</div>
+        <div>
+          <div class="sidebar-user-name">Riya Mehta</div>
+          <div class="sidebar-user-role">Senior Recruiter</div>
+        </div>
+      </div>
+      <a class="sidebar-logout" href="pages/login.html">
+        <span class="material-icons" style="font-size:18px">logout</span> Sign Out
+      </a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <button class="navbar-btn" onclick="toggleSidebar()" style="display:none" id="hamburger">
+        <span class="material-icons">menu</span>
+      </button>
+      <span class="navbar-title" id="navbar-title">Dashboard</span>
+      <div class="navbar-search">
+        <span class="material-icons navbar-search-icon" style="font-size:18px">search</span>
+        <input type="text" placeholder="Search candidates, jobs...">
+      </div>
+      <div class="navbar-actions">
+        <button class="navbar-btn">
+          <span class="material-icons">notifications</span>
+          <span class="notif-dot"></span>
+        </button>
+        <div class="navbar-divider"></div>
+        <div class="navbar-user">
+          <div class="navbar-avatar">RM</div>
+          <div>
+            <div class="navbar-user-name">Riya Mehta</div>
+            <div class="navbar-user-role">Senior Recruiter</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-content">
+
+      <!-- ===== DASHBOARD PAGE ===== -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1>👋 Good morning, Riya!</h1>
+            <p>Here's what's happening with your recruitment pipeline today.</p>
+          </div>
+          <div class="ai-box" style="max-width:240px">
+            <div class="ai-box-head"><span class="material-icons" style="font-size:14px">auto_awesome</span> AI Insights Ready</div>
+            <p>3 candidates matched today</p>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon purple"><span class="material-icons">people</span></div>
+              <span class="stat-badge up">↑ 12%</span>
+            </div>
+            <div class="stat-value">247</div>
+            <div class="stat-label">Total Candidates</div>
+            <div class="stat-sub">vs last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon cyan"><span class="material-icons">work</span></div>
+              <span class="stat-badge up">↑ 3 new</span>
+            </div>
+            <div class="stat-value">18</div>
+            <div class="stat-label">Active Jobs</div>
+            <div class="stat-sub">6 closing this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon amber"><span class="material-icons">event</span></div>
+              <span class="stat-badge up">↑ 5 today</span>
+            </div>
+            <div class="stat-value">34</div>
+            <div class="stat-label">Scheduled Interviews</div>
+            <div class="stat-sub">Next: 2:00 PM</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top">
+              <div class="stat-icon green"><span class="material-icons">check_circle</span></div>
+              <span class="stat-badge up">89%</span>
+            </div>
+            <div class="stat-value">62</div>
+            <div class="stat-label">Selected Candidates</div>
+            <div class="stat-sub">hire rate this month</div>
+          </div>
+        </div>
+
+        <!-- Activity + Pipeline -->
+        <div class="grid-3" style="margin-bottom:20px">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Recent Activity</div>
+                <div class="card-subtitle">Latest recruitment updates</div>
+              </div>
+              <a class="card-link">View all</a>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-applied">📋</div>
+              <div class="activity-text">New application received <strong>Divya Singh</strong>
+                <div class="activity-role">Scrum Master</div>
+              </div>
+              <div class="activity-right">
+                <span class="activity-badge badge-applied">Applied</span>
+                <div class="activity-time">10 mins ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-interview">📅</div>
+              <div class="activity-text">Interview scheduled with <strong>Karan Joshi</strong>
+                <div class="activity-role">Full Stack Developer</div>
+              </div>
+              <div class="activity-right">
+                <span class="activity-badge badge-interview" style="background:#fffbeb;color:#d97706">Interview</span>
+                <div class="activity-time">1 hour ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-selected">✅</div>
+              <div class="activity-text">Candidate selected <strong>Vivek Patel</strong>
+                <div class="activity-role">Cloud Architect</div>
+              </div>
+              <div class="activity-right">
+                <span class="activity-badge badge-selected" style="background:#ecfdf5;color:#059669">Selected</span>
+                <div class="activity-time">3 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-shortlisted">🔵</div>
+              <div class="activity-text">Shortlisted for review <strong>Rahul Bose</strong>
+                <div class="activity-role">iOS Developer</div>
+              </div>
+              <div class="activity-right">
+                <span class="activity-badge badge-shortlisted" style="background:#eff6ff;color:#2563eb">Shortlisted</span>
+                <div class="activity-time">5 hours ago</div>
+              </div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon ai-rejected">❌</div>
+              <div class="activity-text">Application rejected <strong>Arjun Mehta</strong>
+                <div class="activity-role">DevOps Engineer</div>
+              </div>
+              <div class="activity-right">
+                <span class="activity-badge badge-rejected" style="background:#fef2f2;color:#dc2626">Rejected</span>
+                <div class="activity-time">Yesterday</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Hiring Pipeline</div>
+                <div class="card-subtitle">Current funnel overview</div>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="pipeline-item">
+                <div class="pipeline-label"><span>Applied</span><span>12</span></div>
+                <div class="pipeline-track"><div class="pipeline-fill" style="width:100%;background:#6366f1"></div></div>
+              </div>
+              <div class="pipeline-item">
+                <div class="pipeline-label"><span>Shortlisted</span><span>8</span></div>
+                <div class="pipeline-track"><div class="pipeline-fill" style="width:67%;background:#3b82f6"></div></div>
+              </div>
+              <div class="pipeline-item">
+                <div class="pipeline-label"><span>Interviewed</span><span>5</span></div>
+                <div class="pipeline-track"><div class="pipeline-fill" style="width:42%;background:#f59e0b"></div></div>
+              </div>
+              <div class="pipeline-item">
+                <div class="pipeline-label"><span>Selected</span><span>3</span></div>
+                <div class="pipeline-track"><div class="pipeline-fill" style="width:25%;background:#10b981"></div></div>
+              </div>
+              <div class="ai-box" style="margin-top:16px">
+                <div class="ai-box-head"><span class="material-icons" style="font-size:14px">auto_awesome</span> AI Tip</div>
+                <p>Your pipeline conversion is 25% — above industry average of 18%. Keep it up!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="quick-row">
+          <div class="mini-stat"><span class="mini-stat-emoji">⏱️</span><div><div class="mini-stat-val">14 days</div><div class="mini-stat-lbl">Avg. Time to Hire</div></div></div>
+          <div class="mini-stat"><span class="mini-stat-emoji">📋</span><div><div class="mini-stat-val">18</div><div class="mini-stat-lbl">Open Positions</div></div></div>
+          <div class="mini-stat"><span class="mini-stat-emoji">📨</span><div><div class="mini-stat-val">7</div><div class="mini-stat-lbl">Offers Sent</div></div></div>
+          <div class="mini-stat"><span class="mini-stat-emoji">🎉</span><div><div class="mini-stat-val">4</div><div class="mini-stat-lbl">Onboarding</div></div></div>
+        </div>
+      </div>
+
+      <!-- ===== CANDIDATES PAGE ===== -->
+      <div class="page" id="page-candidates">
+        <div class="page-header">
+          <div>
+            <h1>Candidates</h1>
+            <p>Manage and track all applicants in your pipeline</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:#f1f5f9;padding:6px 12px;border-radius:8px;font-size:13px;color:#475569">
+            <span class="material-icons" style="font-size:16px">people</span>
+            <strong style="color:#0f172a">12</strong> total
+          </div>
+        </div>
+
+        <div class="status-chips">
+          <button class="chip active" data-status="All" onclick="setStatusFilter('All')">All <span class="chip-count">12</span></button>
+          <button class="chip" data-status="Applied" onclick="setStatusFilter('Applied')">Applied <span class="chip-count">3</span></button>
+          <button class="chip" data-status="Shortlisted" onclick="setStatusFilter('Shortlisted')">Shortlisted <span class="chip-count">3</span></button>
+          <button class="chip" data-status="Interview Scheduled" onclick="setStatusFilter ('Interview Scheduled')">Interview <span class="chip-count">2</span></button>
+          <button class="chip" data-status="Selected" onclick="setStatusFilter('Selected')">Selected <span class="chip-count">2</span></button>
+          <button class="chip" data-status="Rejected" onclick="setStatusFilter('Rejected')">Rejected <span class="chip-count">2</span></button>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-search">
+              <span class="material-icons filter-search-icon" style="font-size:18px">search</span>
+              <input type="text" id="cand-search" placeholder="Search by name, email, skill...">
+            </div>
+            <select class="filter-select" id="cand-filter">
+              <option value="All">All Status</option>
+              <option value="Applied">Applied</option>
+              <option value="Shortlisted">Shortlisted</option>
+              <option value="Interview Scheduled">Interview Scheduled</option>
+              <option value="Selected">Selected</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Candidate</th>
+                  <th>Role</th>
+                  <th>Skills</th>
+                  <th>Status</th>
+                  <th>Applied</th>
+                  <th>Location</th>
+                </tr>
+              </thead>
+              <tbody id="candidate-tbody"></tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span id="candidate-count">12 candidates shown</span>
+            <div class="pagination">
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== JOBS PAGE ===== -->
+      <div class="page" id="page-jobs">
+        <div class="page-header">
+          <div><h1>Job Listings</h1><p>Manage all open positions and track applicants</p></div>
+          <button class="btn btn-primary"><span class="material-icons" style="font-size:18px">add</span> Post New Job</button>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat-card">
+            <div class="stat-card-top"><div class="stat-icon purple"><span class="material-icons">work</span></div><span class="stat-badge up">↑ 3</span></div>
+            <div class="stat-value">18</div><div class="stat-label">Total Jobs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><div class="stat-icon green"><span class="material-icons">trending_up</span></div><span class="stat-badge up">Active</span></div>
+            <div class="stat-value">14</div><div class="stat-label">Active Postings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><div class="stat-icon cyan"><span class="material-icons">people</span></div><span class="stat-badge up">↑ 18%</span></div>
+            <div class="stat-value">247</div><div class="stat-label">Total Applicants</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card-top"><div class="stat-icon amber"><span class="material-icons">schedule</span></div><span class="stat-badge down">Urgent</span></div>
+            <div class="stat-value">4</div><div class="stat-label">Closing Soon</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-bar">
+            <div class="filter-search">
+              <span class="material-icons filter-search-icon" style="font-size:18px">search</span>
+              <input type="text" placeholder="Search jobs...">
+            </div>
+            <select class="filter-select"><option>All Departments</option><option>Engineering</option><option>Product</option><option>Design</option><option>Marketing</option></select>
+            <select class="filter-select"><option>All Status</option><option>Active</option><option>Paused</option><option>Closed</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Job Title</th><th>Department</th><th>Location</th><th>Applicants</th><th>Status</th><th>Posted</th><th></th></tr></thead>
+              <tbody>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="material-icons" style="font-size:16px;color:#4f46e5">work</span></div><div><div style="font-weight:600;font-size:13px">Senior React Developer</div><div style="font-size:11.5px;color:#94a3b8">Full-time &nbsp;<span style="background:#fef2f2;color:#ef4444;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px">Urgent</span></div></div></div></td><td>Engineering</td><td>Bengaluru</td><td><span style="font-weight:700">34</span> applicants</td><td><span class="badge badge-active"><span class="badge-dot"></span>Active</span></td><td style="color:#94a3b8;font-size:12px">3 days ago</td><td><button style="color:#94a3b8;padding:4px"><span class="material-icons" style="font-size:20px">more_vert</span></button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="material-icons" style="font-size:16px;color:#4f46e5">work</span></div><div><div style="font-weight:600;font-size:13px">Product Manager</div><div style="font-size:11.5px;color:#94a3b8">Full-time</div></div></div></td><td>Product</td><td>Mumbai</td><td><span style="font-weight:700">21</span> applicants</td><td><span class="badge badge-active"><span class="badge-dot"></span>Active</span></td><td style="color:#94a3b8;font-size:12px">1 week ago</td><td><button style="color:#94a3b8;padding:4px"><span class="material-icons" style="font-size:20px">more_vert</span></button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="material-icons" style="font-size:16px;color:#4f46e5">work</span></div><div><div style="font-weight:600;font-size:13px">UI/UX Designer</div><div style="font-size:11.5px;color:#94a3b8">Full-time &nbsp;<span style="background:#fef2f2;color:#ef4444;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px">Urgent</span></div></div></div></td><td>Design</td><td>Remote</td><td><span style="font-weight:700">47</span> applicants</td><td><span class="badge badge-active"><span class="badge-dot"></span>Active</span></td><td style="color:#94a3b8;font-size:12px">2 days ago</td><td><button style="color:#94a3b8;padding:4px"><span class="material-icons" style="font-size:20px">more_vert</span></button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="material-icons" style="font-size:16px;color:#4f46e5">work</span></div><div><div style="font-weight:600;font-size:13px">Data Scientist</div><div style="font-size:11.5px;color:#94a3b8">Full-time</div></div></div></td><td>Analytics</td><td>Hyderabad</td><td><span style="font-weight:700">18</span> applicants</td><td><span class="badge badge-paused"><span class="badge-dot"></span>Paused</span></td><td style="color:#94a3b8;font-size:12px">5 days ago</td><td><button style="color:#94a3b8;padding:4px"><span class="material-icons" style="font-size:20px">more_vert</span></button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="material-icons" style="font-size:16px;color:#4f46e5">work</span></div><div><div style="font-weight:600;font-size:13px">DevOps Engineer</div><div style="font-size:11.5px;color:#94a3b8">Contract</div></div></div></td><td>Infrastructure</td><td>Pune</td><td><span style="font-weight:700">12</span> applicants</td><td><span class="badge badge-active"><span class="badge-dot"></span>Active</span></td><td style="color:#94a3b8;font-size:12px">1 week ago</td><td><button style="color:#94a3b8;padding:4px"><span class="material-icons" style="font-size:20px">more_vert</span></button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="material-icons" style="font-size:16px;color:#4f46e5">work</span></div><div><div style="font-weight:600;font-size:13px">Backend Engineer (Go)</div><div style="font-size:11.5px;color:#94a3b8">Full-time</div></div></div></td><td>Engineering</td><td>Chennai</td><td><span style="font-weight:700">9</span> applicants</td><td><span class="badge badge-active"><span class="badge-dot"></span>Active</span></td><td style="color:#94a3b8;font-size:12px">2 weeks ago</td><td><button style="color:#94a3b8;padding:4px"><span class="material-icons" style="font-size:20px">more_vert</span></button></td></tr>
+                <tr><td><div style="display:flex;align-items:center;gap:8px"><div style="width:32px;height:32px;background:#eff6ff;border-radius:8px;display:flex;align-items:center;justify-content:center"><span class="material-icons" style="font-size:16px;color:#4f46e5">work</span></div><div><div style="font-weight:600;font-size:13px">Content Strategist</div><div style="font-size:11.5px;color:#94a3b8">Part-time</div></div></div></td><td>Marketing</td><td>Delhi</td><td><span style="font-weight:700">26</span> applicants</td><td><span class="badge badge-closed"><span class="badge-dot"></span>Closed</span></td><td style="color:#94a3b8;font-size:12px">4 days ago</td><td><button style="color:#94a3b8;padding:4px"><span class="material-icons" style="font-size:20px">more_vert</span></button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-footer">
+            <span>Showing 7 of 18 jobs</span>
+            <div class="pagination">
+              <button class="page-btn active">1</button>
+              <button class="page-btn">2</button>
+              <button class="page-btn">3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== INTERVIEWS PAGE ===== -->
+      <div class="page" id="page-interviews">
+        <div class="page-header">
+          <div><h1>Interviews</h1><p>Schedule and manage all candidate interviews</p></div>
+          <button class="btn btn-primary"><span class="material-icons" style="font-size:18px">add</span> Schedule Interview</button>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon purple"><span class="material-icons">today</span></div><span class="stat-badge up">Today</span></div><div class="stat-value">2</div><div class="stat-label">Today's Interviews</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon cyan"><span class="material-icons">date_range</span></div><span class="stat-badge up">This week</span></div><div class="stat-value">8</div><div class="stat-label">This Week</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon green"><span class="material-icons">videocam</span></div><span class="stat-badge up">Online</span></div><div class="stat-value">5</div><div class="stat-label">Video Calls</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon amber"><span class="material-icons">star</span></div><span class="stat-badge up">Done</span></div><div class="stat-value">34</div><div class="stat-label">Completed</div></div>
+        </div>
+
+        <!-- Highlight card -->
+        <div style="background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:14px;padding:20px 24px;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+          <div>
+            <div style="color:rgba(165,180,252,.85);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px">⏰ Up Next · Today 2:00 PM</div>
+            <div style="color:#fff;font-size:18px;font-weight:700">Priya Nair — HR Round</div>
+            <div style="color:rgba(199,210,254,.7);font-size:13px;margin-top:2px">Product Manager · Interviewer: Rahul Sharma</div>
+          </div>
+          <button style="background:rgba(255,255,255,.2);color:#fff;border:none;padding:10px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px">
+            <span class="material-icons" style="font-size:18px">videocam</span> Join Video Call
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title">Upcoming Schedule</div><div class="card-subtitle">All interviews for the next 7 days</div></div>
+            <select class="filter-select"><option>All Types</option><option>Video</option><option>In-Person</option></select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Candidate</th><th>Role</th><th>Date & Time</th><th>Interviewer</th><th>Round</th><th>Type</th></tr></thead>
+              <tbody>
+                <tr><td><div class="candidate-cell"><div class="avatar av1">PN</div><div class="candidate-name">Priya Nair</div></div></td><td>Product Manager</td><td><div style="font-weight:600;font-size:13px">Today</div><div style="font-size:11.5px;color:#94a3b8">2:00 PM</div></td><td>Rahul Sharma</td><td><span class="badge badge-shortlisted">HR Round</span></td><td><span class="badge badge-applied" style="background:#eff6ff;color:#2563eb">📹 Video</span></td></tr>
+                <tr><td><div class="candidate-cell"><div class="avatar av2">KJ</div><div class="candidate-name">Karan Joshi</div></div></td><td>Full Stack Developer</td><td><div style="font-weight:600;font-size:13px">Today</div><div style="font-size:11.5px;color:#94a3b8">4:30 PM</div></td><td>Ankit Mehta</td><td><span class="badge badge-interview">Technical</span></td><td><span class="badge badge-applied" style="background:#ecfdf5;color:#059669">🏢 In-Person</span></td></tr>
+                <tr><td><div class="candidate-cell"><div class="avatar av3">AS</div><div class="candidate-name">Aarav Sharma</div></div></td><td>Senior React Dev</td><td><div style="font-weight:600;font-size:13px">Tomorrow</div><div style="font-size:11.5px;color:#94a3b8">10:00 AM</div></td><td>Pooja Singh</td><td><span class="badge badge-selected">Final Round</span></td><td><span class="badge badge-applied" style="background:#eff6ff;color:#2563eb">📹 Video</span></td></tr>
+                <tr><td><div class="candidate-cell"><div class="avatar av4">AP</div><div class="candidate-name">Ananya Pillai</div></div></td><td>Backend Developer</td><td><div style="font-weight:600;font-size:13px">Tomorrow</div><div style="font-size:11.5px;color:#94a3b8">3:00 PM</div></td><td>Dev Kapoor</td><td><span class="badge badge-interview">Technical</span></td><td><span class="badge badge-applied" style="background:#eff6ff;color:#2563eb">📹 Video</span></td></tr>
+                <tr><td><div class="candidate-cell"><div class="avatar av5">RB</div><div class="candidate-name">Rahul Bose</div></div></td><td>iOS Developer</td><td><div style="font-weight:600;font-size:13px">Jun 24</div><div style="font-size:11.5px;color:#94a3b8">11:00 AM</div></td><td>Riya Mehta</td><td><span class="badge badge-shortlisted">HR Round</span></td><td><span class="badge badge-applied" style="background:#eff6ff;color:#2563eb">📹 Video</span></td></tr>
+                <tr><td><div class="candidate-cell"><div class="avatar av6">MR</div><div class="candidate-name">Meera Reddy</div></div></td><td>QA Engineer</td><td><div style="font-weight:600;font-size:13px">Jun 25</div><div style="font-size:11.5px;color:#94a3b8">2:30 PM</div></td><td>Suresh Kumar</td><td><span class="badge badge-interview">Technical</span></td><td><span class="badge badge-applied" style="background:#ecfdf5;color:#059669">🏢 In-Person</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== ANALYTICS PAGE ===== -->
+      <div class="page" id="page-analytics">
+        <div class="page-header">
+          <div><h1>Analytics</h1><p>Recruitment insights and performance metrics</p></div>
+          <select class="filter-select"><option>Last 6 Months</option><option>Last 3 Months</option><option>This Year</option></select>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px">
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon purple"><span class="material-icons">people</span></div><span class="stat-badge up">↑ 18%</span></div><div class="stat-value">326</div><div class="stat-label">Total Applications</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon green"><span class="material-icons">trending_up</span></div><span class="stat-badge up">↑ 43%</span></div><div class="stat-value">10</div><div class="stat-label">Hired This Month</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon cyan"><span class="material-icons">schedule</span></div><span class="stat-badge up">-2 days</span></div><div class="stat-value">14d</div><div class="stat-label">Avg. Time to Hire</div></div>
+          <div class="stat-card"><div class="stat-card-top"><div class="stat-icon amber"><span class="material-icons">star</span></div><span class="stat-badge up">↑ 5%</span></div><div class="stat-value">87%</div><div class="stat-label">Offer Acceptance</div></div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:20px">
+          <!-- Bar chart (CSS) -->
+          <div class="card">
+            <div class="card-header">
+              <div><div class="card-title">Applications vs Hires</div><div class="card-subtitle">Monthly overview</div></div>
+              <div style="display:flex;gap:12px;font-size:11.5px;color:#64748b">
+                <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:#c7d2fe;border-radius:3px;display:inline-block"></span>Applications</span>
+                <span style="display:flex;align-items:center;gap:5px"><span style="width:10px;height:10px;background:#4f46e5;border-radius:3px;display:inline-block"></span>Hired</span>
+              </div>
+            </div>
+            <div class="card-body">
+              <div style="display:flex;align-items:flex-end;gap:10px;height:140px;padding-bottom:4px">
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                  <div style="display:flex;align-items:flex-end;gap:3px;flex:1;justify-content:center">
+                    <div style="width:14px;background:#c7d2fe;border-radius:4px 4px 0 0;height:55%"></div>
+                    <div style="width:14px;background:linear-gradient(180deg,#4f46e5,#7c3aed);border-radius:4px 4px 0 0;height:10%"></div>
+                  </div>
+                  <span style="font-size:11px;color:#94a3b8">Jan</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                  <div style="display:flex;align-items:flex-end;gap:3px;flex:1;justify-content:center">
+                    <div style="width:14px;background:#c7d2fe;border-radius:4px 4px 0 0;height:72%"></div>
+                    <div style="width:14px;background:linear-gradient(180deg,#4f46e5,#7c3aed);border-radius:4px 4px 0 0;height:16%"></div>
+                  </div>
+                  <span style="font-size:11px;color:#94a3b8">Feb</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                  <div style="display:flex;align-items:flex-end;gap:3px;flex:1;justify-content:center">
+                    <div style="width:14px;background:#c7d2fe;border-radius:4px 4px 0 0;height:62%"></div>
+                    <div style="width:14px;background:linear-gradient(180deg,#4f46e5,#7c3aed);border-radius:4px 4px 0 0;height:13%"></div>
+                  </div>
+                  <span style="font-size:11px;color:#94a3b8">Mar</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                  <div style="display:flex;align-items:flex-end;gap:3px;flex:1;justify-content:center">
+                    <div style="width:14px;background:#c7d2fe;border-radius:4px 4px 0 0;height:84%"></div>
+                    <div style="width:14px;background:linear-gradient(180deg,#4f46e5,#7c3aed);border-radius:4px 4px 0 0;height:22%"></div>
+                  </div>
+                  <span style="font-size:11px;color:#94a3b8">Apr</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                  <div style="display:flex;align-items:flex-end;gap:3px;flex:1;justify-content:center">
+                    <div style="width:14px;background:#c7d2fe;border-radius:4px 4px 0 0;height:79%"></div>
+                    <div style="width:14px;background:linear-gradient(180deg,#4f46e5,#7c3aed);border-radius:4px 4px 0 0;height:19%"></div>
+                  </div>
+                  <span style="font-size:11px;color:#94a3b8">May</span>
+                </div>
+                <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+                  <div style="display:flex;align-items:flex-end;gap:3px;flex:1;justify-content:center">
+                    <div style="width:14px;background:#c7d2fe;border-radius:4px 4px 0 0;height:100%"></div>
+                    <div style="width:14px;background:linear-gradient(180deg,#4f46e5,#7c3aed);border-radius:4px 4px 0 0;height:27%"></div>
+                  </div>
+                  <span style="font-size:11px;color:#94a3b8">Jun</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sources -->
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Application Sources</div><div class="card-subtitle">Where candidates come from</div></div></div>
+            <div class="card-body">
+              <div class="pipeline-item"><div class="pipeline-label"><span>LinkedIn</span><span style="color:#94a3b8;font-size:12px">89 &nbsp;<strong style="color:#0f172a">36%</strong></span></div><div class="pipeline-track"><div class="pipeline-fill" style="width:36%;background:#4f46e5"></div></div></div>
+              <div class="pipeline-item"><div class="pipeline-label"><span>Naukri</span><span style="color:#94a3b8;font-size:12px">62 &nbsp;<strong style="color:#0f172a">25%</strong></span></div><div class="pipeline-track"><div class="pipeline-fill" style="width:25%;background:#06b6d4"></div></div></div>
+              <div class="pipeline-item"><div class="pipeline-label"><span>Referral</span><span style="color:#94a3b8;font-size:12px">48 &nbsp;<strong style="color:#0f172a">19%</strong></span></div><div class="pipeline-track"><div class="pipeline-fill" style="width:19%;background:#10b981"></div></div></div>
+              <div class="pipeline-item"><div class="pipeline-label"><span>Direct Apply</span><span style="color:#94a3b8;font-size:12px">30 &nbsp;<strong style="color:#0f172a">12%</strong></span></div><div class="pipeline-track"><div class="pipeline-fill" style="width:12%;background:#f59e0b"></div></div></div>
+              <div class="pipeline-item"><div class="pipeline-label"><span>Others</span><span style="color:#94a3b8;font-size:12px">18 &nbsp;<strong style="color:#0f172a">8%</strong></span></div><div class="pipeline-track"><div class="pipeline-fill" style="width:8%;background:#8b5cf6"></div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Funnel + Department -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Conversion Funnel</div><div class="card-subtitle">Stage-by-stage rates</div></div></div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="font-size:12px;color:#64748b;width:80px">Applied</span><div style="flex:1;height:22px;background:#f1f5f9;border-radius:6px;overflow:hidden"><div style="width:100%;height:100%;background:#6366f1;border-radius:6px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:11px;font-weight:700">247</div></div><span style="font-size:11.5px;color:#94a3b8;width:32px;text-align:right">100%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="font-size:12px;color:#64748b;width:80px">Screened</span><div style="flex:1;height:22px;background:#f1f5f9;border-radius:6px;overflow:hidden"><div style="width:60%;height:100%;background:#3b82f6;border-radius:6px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:11px;font-weight:700">148</div></div><span style="font-size:11.5px;color:#94a3b8;width:32px;text-align:right">60%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="font-size:12px;color:#64748b;width:80px">Shortlisted</span><div style="flex:1;height:22px;background:#f1f5f9;border-radius:6px;overflow:hidden"><div style="width:36%;height:100%;background:#06b6d4;border-radius:6px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:11px;font-weight:700">89</div></div><span style="font-size:11.5px;color:#94a3b8;width:32px;text-align:right">36%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="font-size:12px;color:#64748b;width:80px">Interviewed</span><div style="flex:1;height:22px;background:#f1f5f9;border-radius:6px;overflow:hidden"><div style="width:16%;height:100%;background:#f59e0b;border-radius:6px;display:flex;align-items:center;padding-left:8px;color:#fff;font-size:11px;font-weight:700">40</div></div><span style="font-size:11.5px;color:#94a3b8;width:32px;text-align:right">16%</span></div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><span style="font-size:12px;color:#64748b;width:80px">Offered</span><div style="flex:1;height:22px;background:#f1f5f9;border-radius:6px;overflow:hidden"><div style="width:8%;height:100%;background:#10b981;border-radius:6px"></div></div><span style="font-size:11.5px;color:#94a3b8;width:32px;text-align:right">6%</span></div>
+              <div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;color:#64748b;width:80px">Hired</span><div style="flex:1;height:22px;background:#f1f5f9;border-radius:6px;overflow:hidden"><div style="width:5%;height:100%;background:#059669;border-radius:6px"></div></div><span style="font-size:11.5px;color:#94a3b8;width:32px;text-align:right">4%</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div><div class="card-title">Recruiter Performance</div><div class="card-subtitle">This quarter</div></div></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Recruiter</th><th>Sourced</th><th>Hired</th><th>Rate</th></tr></thead>
+                <tbody>
+                  <tr><td><div class="candidate-cell"><div class="avatar av1">RM</div><span style="font-size:13px;font-weight:600">Riya Mehta</span></div></td><td>89</td><td style="font-weight:700">8</td><td><span class="badge badge-selected">9%</span></td></tr>
+                  <tr><td><div class="candidate-cell"><div class="avatar av2">AM</div><span style="font-size:13px;font-weight:600">Ankit Mehta</span></div></td><td>67</td><td style="font-weight:700">5</td><td><span class="badge badge-shortlisted">7.5%</span></td></tr>
+                  <tr><td><div class="candidate-cell"><div class="avatar av3">PS</div><span style="font-size:13px;font-weight:600">Pooja Singh</span></div></td><td>52</td><td style="font-weight:700">4</td><td><span class="badge badge-shortlisted">7.7%</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== PROFILE PAGE ===== -->
+      <div class="page" id="page-profile">
+        <div class="page-header"><div><h1>My Profile</h1><p>Manage your personal information and preferences</p></div></div>
+
+        <!-- Profile card -->
+        <div class="card" style="margin-bottom:18px;overflow:hidden">
+          <div style="height:100px;background:linear-gradient(135deg,#4f46e5,#7c3aed);position:relative">
+            <div style="position:absolute;inset:0;background:radial-gradient(circle at 20% 50%,rgba(129,140,248,.3),transparent 60%)"></div>
+          </div>
+          <div style="padding:0 24px 24px">
+            <div style="display:flex;align-items:flex-end;gap:16px;margin-top:-44px;margin-bottom:20px;flex-wrap:wrap">
+              <div style="position:relative">
+                <div style="width:88px;height:88px;border-radius:16px;background:linear-gradient(135deg,#4f46e5,#7c3aed);display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:800;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.15)">RM</div>
+                <button style="position:absolute;bottom:2px;right:2px;width:24px;height:24px;background:#fff;border:1px solid #e2e8f0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 4px rgba(0,0,0,.1)"><span class="material-icons" style="font-size:13px;color:#64748b">photo_camera</span></button>
+              </div>
+              <div style="flex:1;padding-bottom:4px">
+                <div style="font-size:20px;font-weight:700;color:#0f172a">Riya Mehta</div>
+                <div style="font-size:13px;color:#64748b;margin-top:2px">Senior Recruiter · SmartHire Inc.</div>
+              </div>
+              <button class="btn btn-outline"><span class="material-icons" style="font-size:16px">edit</span> Edit Profile</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px">
+              <div style="display:flex;align-items:center;gap:10px;background:#f8fafc;border-radius:10px;padding:10px 12px"><span class="material-icons" style="color:#94a3b8;font-size:16px">email</span><div><div style="font-size:10.5px;color:#94a3b8">Email</div><div style="font-size:13px;font-weight:500;color:#334155">riya.mehta@smarthire.in</div></div></div>
+              <div style="display:flex;align-items:center;gap:10px;background:#f8fafc;border-radius:10px;padding:10px 12px"><span class="material-icons" style="color:#94a3b8;font-size:16px">phone</span><div><div style="font-size:10.5px;color:#94a3b8">Phone</div><div style="font-size:13px;font-weight:500;color:#334155">+91 98765 43210</div></div></div>
+              <div style="display:flex;align-items:center;gap:10px;background:#f8fafc;border-radius:10px;padding:10px 12px"><span class="material-icons" style="color:#94a3b8;font-size:16px">location_on</span><div><div style="font-size:10.5px;color:#94a3b8">Location</div><div style="font-size:13px;font-weight:500;color:#334155">Mumbai, Maharashtra</div></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px">
+          <div style="background:linear-gradient(135deg,#4f46e5,#7c3aed);border-radius:14px;padding:16px;color:#fff"><div style="font-size:24px;font-weight:800">89</div><div style="font-size:11.5px;color:rgba(255,255,255,.7);margin-top:2px">Candidates Sourced</div></div>
+          <div style="background:linear-gradient(135deg,#06b6d4,#3b82f6);border-radius:14px;padding:16px;color:#fff"><div style="font-size:24px;font-weight:800">34</div><div style="font-size:11.5px;color:rgba(255,255,255,.7);margin-top:2px">Interviews Done</div></div>
+          <div style="background:linear-gradient(135deg,#10b981,#059669);border-radius:14px;padding:16px;color:#fff"><div style="font-size:24px;font-weight:800">22</div><div style="font-size:11.5px;color:rgba(255,255,255,.7);margin-top:2px">Successful Hires</div></div>
+          <div style="background:linear-gradient(135deg,#f59e0b,#d97706);border-radius:14px;padding:16px;color:#fff"><div style="font-size:24px;font-weight:800">4.9 ★</div><div style="font-size:11.5px;color:rgba(255,255,255,.7);margin-top:2px">Avg. Rating</div></div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Personal info -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">Personal Information</div><button style="color:#94a3b8;padding:4px"><span class="material-icons" style="font-size:18px">edit</span></button></div>
+            <div class="card-body" style="padding:0">
+              <table style="min-width:unset"><tbody>
+                <tr><td style="color:#94a3b8;font-size:12px;font-weight:500;padding:12px 20px;width:140px">Full Name</td><td style="font-size:13px;font-weight:500;padding:12px 20px">Riya Mehta</td></tr>
+                <tr><td style="color:#94a3b8;font-size:12px;font-weight:500;padding:12px 20px">Job Title</td><td style="font-size:13px;font-weight:500;padding:12px 20px">Senior Recruiter</td></tr>
+                <tr><td style="color:#94a3b8;font-size:12px;font-weight:500;padding:12px 20px">Department</td><td style="font-size:13px;font-weight:500;padding:12px 20px">Human Resources</td></tr>
+                <tr><td style="color:#94a3b8;font-size:12px;font-weight:500;padding:12px 20px">Employee ID</td><td style="font-size:13px;font-weight:500;padding:12px 20px">EMP-2024-089</td></tr>
+                <tr><td style="color:#94a3b8;font-size:12px;font-weight:500;padding:12px 20px">Date Joined</td><td style="font-size:13px;font-weight:500;padding:12px 20px">March 12, 2024</td></tr>
+                <tr><td style="color:#94a3b8;font-size:12px;font-weight:500;padding:12px 20px">Reporting To</td><td style="font-size:13px;font-weight:500;padding:12px 20px">Aisha Kapoor (HR Head)</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+
+          <!-- Expertise -->
+          <div class="card">
+            <div class="card-header"><div class="card-title">Recruitment Expertise</div><button style="color:#94a3b8;padding:4px"><span class="material-icons" style="font-size:18px">edit</span></button></div>
+            <div class="card-body">
+              <div class="skills" style="margin-bottom:16px">
+                <span class="skill-tag">Tech Hiring</span><span class="skill-tag">Product Roles</span>
+                <span class="skill-tag">Leadership Hiring</span><span class="skill-tag">Campus Recruitment</span>
+                <span class="skill-tag">ATS Management</span><span class="skill-tag">HRMS</span>
+                <span class="skill-tag">Behavioral Interviewing</span><span class="skill-tag">Talent Sourcing</span>
+              </div>
+              <div style="border-top:1px solid #f1f5f9;padding-top:14px">
+                <div class="pipeline-item"><div class="pipeline-label"><span>Sourcing</span><span>92%</span></div><div class="pipeline-track"><div class="pipeline-fill" style="width:92%;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></div></div></div>
+                <div class="pipeline-item"><div class="pipeline-label"><span>Interviewing</span><span>88%</span></div><div class="pipeline-track"><div class="pipeline-fill" style="width:88%;background:linear-gradient(90deg,#06b6d4,#3b82f6)"></div></div></div>
+                <div class="pipeline-item"><div class="pipeline-label"><span>Negotiation</span><span>76%</span></div><div class="pipeline-track"><div class="pipeline-fill" style="width:76%;background:linear-gradient(90deg,#10b981,#059669)"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end page-content -->
+  </div><!-- end main-content -->
+</div><!-- end app-layout -->
+
+<script src="js/main.js"></script>
+<script>
+  // Show hamburger on mobile
+  if (window.innerWidth <= 768) {
+    document.getElementById('hamburger').style.display = 'flex';
+  }
+  window.addEventListener('resize', () => {
+    document.getElementById('hamburger').style.display = window.innerWidth <= 768 ? 'flex' : 'none';
+  });
+</script>
+</body>
+</html>
